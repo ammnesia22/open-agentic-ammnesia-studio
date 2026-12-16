@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "ammnesia_studio",
+        "studio_coordinator"
+      ],
+      "front_man": "studio_coordinator",
+      "network": "ammnesia_studio",
+      "url": "ammnesia_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

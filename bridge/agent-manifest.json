@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ammnesia_studio"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

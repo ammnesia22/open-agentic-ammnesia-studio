@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammnesia Studio — Open Agentic Web</title>
+<meta name="description" content="A browser-run team of creator agents: video direction, viral hooks, website bug checks and picture books.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">AMMNESIA STUDIO · INDONESIA</p>
+  <h1>Little hearts, big stories — now with agents that live on this page.</h1>
+  <p>Four creator agents run entirely in your browser, on your own LLM key: a video director,
+  a viral hook hunter, a website bug hunter and a picture-book producer. No backend, no account,
+  and this site never takes payment or publishes anything for you.</p>
+</header>
+<main>
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Agent skills on this site</h2>
+    <div id="catalog" class="grid"></div>
+  </section>
+  <section aria-labelledby="hook-heading">
+    <h2 id="hook-heading">Try the hook scorer</h2>
+    <form id="score-form">
+      <label for="hook-input">Your first line</label>
+      <input id="hook-input" size="60" value="A 16-month-old monkey who only wanted a hug. Which would you choose?">
+      <button type="submit">Score it</button>
+    </form>
+    <p id="score-output" role="status"></p>
+  </section>
+  <section aria-labelledby="brief-heading">
+    <h2 id="brief-heading">Draft briefs created on this page</h2>
+    <ul id="brief-list"></ul>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Ammnesia Studio</h2>
+    <p>Ask which skill fits your goal, score a hook, get a website checklist, or create a draft brief.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Draft briefs stay on this page.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer><p>Built for the Open Agentic Web Challenge. Agent network: <a href="agent-manifest.json">agent-manifest.json</a> ·
+<a href="ammnesia_studio.network.json">ammnesia_studio.network.json</a></p></footer>
+</body>
+</html>
