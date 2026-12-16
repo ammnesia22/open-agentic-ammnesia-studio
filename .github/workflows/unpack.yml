@@ -1,0 +1,41 @@
+name: Unpack site archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive into repository root
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/unpacked
+          unzip -q open-agentic-ammnesia-studio.zip -d /tmp/unpacked
+          entries=$(find /tmp/unpacked -mindepth 1 -maxdepth 1 | wc -l)
+          src=/tmp/unpacked
+          if [ "$entries" -eq 1 ]; then
+            only=$(find /tmp/unpacked -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ] && { [ -f "$only/index.html" ] || [ -f "$only/agent-manifest.json" ]; }; then
+              src="$only"
+            fi
+          fi
+          rm -rf "$src/.git" "$src/__MACOSX"
+          rm -f README.md open-agentic-ammnesia-studio.zip
+          rm -rf .github
+          cp -a "$src"/. .
+          rm -rf __MACOSX
+          find . -path ./.git -prune -o -name .DS_Store -type f -exec rm -f {} +
+          find . -path ./.git -prune -o -type f -print | sort
+          test -f agent-manifest.json
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak isi arsip situs sebagai file-file"
+          git push
